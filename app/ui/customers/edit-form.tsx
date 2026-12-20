@@ -14,6 +14,7 @@ import {
 import { Button } from '@/app/ui/button';
 import { type Customer, type Region } from '@/app/lib/definitions';
 import { updateCustomer, type CustomerState } from '@/app/lib/actions';
+import { useLanguage } from '@/app/ui/language-provider';
 
 export default function EditCustomerForm({
   customer,
@@ -24,6 +25,7 @@ export default function EditCustomerForm({
   provinces: Region[];
   initialCities: Region[];
 }) {
+  const { t } = useLanguage();
   const initialState: CustomerState = { message: null, errors: {} };
   const updateCustomerWithId = updateCustomer.bind(null, customer.id);
   const [state, formAction, isPending] = useActionState(
@@ -92,9 +94,7 @@ export default function EditCustomerForm({
     }
 
     if (!file.type.startsWith('image/')) {
-      setPhotoClientError(
-        'Format file tidak valid. Upload harus berupa format gambar (JPG, PNG, WEBP, GIF).',
-      );
+      setPhotoClientError(t.customers.invalidImage);
       event.target.value = '';
       return;
     }
@@ -113,7 +113,7 @@ export default function EditCustomerForm({
           {/* Customer Name */}
           <div>
             <label htmlFor="name" className="mb-2 block text-sm font-medium">
-              Customer Name
+              {t.customers.name}
             </label>
             <div className="relative">
               <input
@@ -121,7 +121,7 @@ export default function EditCustomerForm({
                 name="name"
                 type="text"
                 defaultValue={customer.name}
-                placeholder="Enter customer full name"
+                placeholder={t.customers.namePlaceholder}
                 className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 placeholder:text-gray-500"
                 aria-describedby="name-error"
                 required
@@ -140,7 +140,7 @@ export default function EditCustomerForm({
           {/* Customer Email */}
           <div>
             <label htmlFor="email" className="mb-2 block text-sm font-medium">
-              Customer Email
+              {t.customers.email}
             </label>
             <div className="relative">
               <input
@@ -148,7 +148,7 @@ export default function EditCustomerForm({
                 name="email"
                 type="email"
                 defaultValue={customer.email}
-                placeholder="Enter customer email address"
+                placeholder={t.customers.emailPlaceholder}
                 className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 placeholder:text-gray-500"
                 aria-describedby="email-error"
                 required
@@ -166,7 +166,9 @@ export default function EditCustomerForm({
 
           {/* Gender */}
           <fieldset>
-            <legend className="mb-2 block text-sm font-medium">Gender</legend>
+            <legend className="mb-2 block text-sm font-medium">
+              {t.customers.gender}
+            </legend>
             <div className="flex h-[38px] items-center gap-6 rounded-md border border-gray-200 bg-white px-4">
               <label
                 htmlFor="gender-m"
@@ -181,7 +183,7 @@ export default function EditCustomerForm({
                   className="h-4 w-4 cursor-pointer border-gray-300 text-blue-600 focus:ring-2"
                   aria-describedby="gender-error"
                 />
-                <span>M (Male)</span>
+                <span>{t.customers.genderMale}</span>
               </label>
               <label
                 htmlFor="gender-f"
@@ -196,7 +198,7 @@ export default function EditCustomerForm({
                   className="h-4 w-4 cursor-pointer border-gray-300 text-blue-600 focus:ring-2"
                   aria-describedby="gender-error"
                 />
-                <span>F (Female)</span>
+                <span>{t.customers.genderFemale}</span>
               </label>
             </div>
             <div id="gender-error" aria-live="polite" aria-atomic="true">
@@ -214,7 +216,7 @@ export default function EditCustomerForm({
               htmlFor="birthdate"
               className="mb-2 block text-sm font-medium"
             >
-              Birthdate
+              {t.customers.birthdate}
             </label>
             <div className="relative">
               <input
@@ -222,13 +224,11 @@ export default function EditCustomerForm({
                 name="birthdate"
                 type="date"
                 defaultValue={customer.birthdate ?? ''}
-                className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 
-                  placeholder:text-gray-500"
+                className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 placeholder:text-gray-500"
                 aria-describedby="birthdate-error"
                 required
               />
-              <CalendarIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 
-                  text-gray-500 peer-focus:text-gray-900" />
+              <CalendarIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
             </div>
             <div id="birthdate-error" aria-live="polite" aria-atomic="true">
               {state.errors?.birthdate?.map((error) => (
@@ -245,7 +245,7 @@ export default function EditCustomerForm({
               htmlFor="phone_number"
               className="mb-2 block text-sm font-medium"
             >
-              Phone Number
+              {t.customers.phoneNumber}
             </label>
             <div className="relative">
               <input
@@ -253,14 +253,12 @@ export default function EditCustomerForm({
                 name="phone_number"
                 type="tel"
                 defaultValue={customer.phone_number ?? ''}
-                placeholder="e.g. 081234567890"
-                className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 
-                  placeholder:text-gray-500"
+                placeholder={t.customers.phonePlaceholder}
+                className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 placeholder:text-gray-500"
                 aria-describedby="phone-error"
                 required
               />
-              <PhoneIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 
-                  text-gray-500 peer-focus:text-gray-900" />
+              <PhoneIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
             </div>
             <div id="phone-error" aria-live="polite" aria-atomic="true">
               {state.errors?.phone_number?.map((error) => (
@@ -277,7 +275,7 @@ export default function EditCustomerForm({
               htmlFor="province"
               className="mb-2 block text-sm font-medium"
             >
-              Province (Kode Dagri)
+              {t.customers.province}
             </label>
             <div className="relative">
               <select
@@ -289,7 +287,7 @@ export default function EditCustomerForm({
                 aria-describedby="province-error"
                 required
               >
-                <option value="">Select a province</option>
+                <option value="">{t.customers.selectProvince}</option>
                 {provinces.map((prov) => (
                   <option key={prov.code} value={prov.code}>
                     {prov.code} - {prov.name}
@@ -310,7 +308,7 @@ export default function EditCustomerForm({
           {/* City Dropdown (Kode Dagri) */}
           <div>
             <label htmlFor="city" className="mb-2 block text-sm font-medium">
-              City / Regency (Kode Dagri)
+              {t.customers.city}
             </label>
             <div className="relative">
               <select
@@ -319,17 +317,16 @@ export default function EditCustomerForm({
                 value={selectedCity}
                 onChange={(e) => setSelectedCity(e.target.value)}
                 disabled={!selectedProvince || loadingCities}
-                className="peer block w-full cursor-pointer rounded-md border border-gray-200 py-2 pl-10 
-                    text-sm outline-2 disabled:cursor-not-allowed disabled:bg-gray-100"
+                className="peer block w-full cursor-pointer rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 disabled:cursor-not-allowed disabled:bg-gray-100"
                 aria-describedby="city-error"
                 required
               >
                 <option value="">
                   {loadingCities
-                    ? 'Loading cities...'
+                    ? t.customers.loadingCities
                     : selectedProvince
-                      ? 'Select a city / regency'
-                      : 'Select province first'}
+                      ? t.customers.selectCity
+                      : t.customers.selectProvinceFirst}
                 </option>
                 {cities.map((c) => (
                   <option key={c.code} value={c.code}>
@@ -337,8 +334,7 @@ export default function EditCustomerForm({
                   </option>
                 ))}
               </select>
-              <MapPinIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] 
-              -translate-y-1/2 text-gray-500" />
+              <MapPinIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500" />
             </div>
             <div id="city-error" aria-live="polite" aria-atomic="true">
               {state.errors?.city?.map((error) => (
@@ -352,7 +348,7 @@ export default function EditCustomerForm({
           {/* Address */}
           <div className="md:col-span-2">
             <label htmlFor="address" className="mb-2 block text-sm font-medium">
-              Address
+              {t.customers.address}
             </label>
             <div className="relative">
               <textarea
@@ -360,14 +356,12 @@ export default function EditCustomerForm({
                 name="address"
                 rows={3}
                 defaultValue={customer.address ?? ''}
-                placeholder="Enter full street address"
-                className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 pr-3 text-sm 
-                  outline-2 placeholder:text-gray-500"
+                placeholder={t.customers.addressPlaceholder}
+                className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 pr-3 text-sm outline-2 placeholder:text-gray-500"
                 aria-describedby="address-error"
                 required
               />
-              <HomeIcon className="pointer-events-none absolute left-3 top-3 h-[18px] w-[18px] 
-                  text-gray-500 peer-focus:text-gray-900" />
+              <HomeIcon className="pointer-events-none absolute left-3 top-3 h-[18px] w-[18px] text-gray-500 peer-focus:text-gray-900" />
             </div>
             <div id="address-error" aria-live="polite" aria-atomic="true">
               {state.errors?.address?.map((error) => (
@@ -381,12 +375,10 @@ export default function EditCustomerForm({
           {/* Photo Profile Upload */}
           <div className="md:col-span-2">
             <label htmlFor="photo" className="mb-2 block text-sm font-medium">
-              Photo Profile (Biarkan kosong jika tidak ingin mengganti)
+              {t.customers.photoEditLabel}
             </label>
-            <div className="flex flex-col gap-4 rounded-md border border-gray-200 bg-white p-4 
-                sm:flex-row sm:items-center">
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden 
-                rounded-full border border-gray-200 bg-gray-100">
+            <div className="flex flex-col gap-4 rounded-md border border-gray-200 bg-white p-4 sm:flex-row sm:items-center">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gray-200 bg-gray-100">
                 {photoPreview ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -405,13 +397,11 @@ export default function EditCustomerForm({
                   type="file"
                   accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
                   onChange={handlePhotoChange}
-                  className="block w-full text-sm text-gray-700 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-blue-50 
-                    file:px-4 file:py-2 file:text-sm file:font-medium file:text-blue-700 hover:file:bg-blue-100"
+                  className="block w-full text-sm text-gray-700 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-blue-700 hover:file:bg-blue-100"
                   aria-describedby="photo-error"
                 />
                 <p className="mt-1.5 text-xs text-gray-500">
-                  Format gambar (JPG, PNG, WEBP, GIF). Foto baru otomatis
-                  di-resize &lt; 500KB dan disimpan ke{' '}
+                  {t.customers.photoEditHintBefore}
                   <code className="rounded bg-gray-100 px-1 py-0.5 text-gray-700">
                     public/customers/photo
                   </code>
@@ -419,7 +409,7 @@ export default function EditCustomerForm({
                 </p>
                 {photoFileInfo && (
                   <p className="mt-1 text-xs font-medium text-blue-600">
-                    File baru dipilih: {photoFileInfo}
+                    {t.customers.newSelectedFile} {photoFileInfo}
                   </p>
                 )}
               </div>
@@ -449,10 +439,10 @@ export default function EditCustomerForm({
           href="/dashboard/customers"
           className="flex h-10 items-center rounded-lg bg-gray-100 px-4 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-200"
         >
-          Cancel
+          {t.common.cancel}
         </Link>
         <Button type="submit" aria-disabled={isPending} disabled={isPending}>
-          {isPending ? 'Saving...' : 'Edit Customer'}
+          {isPending ? t.common.saving : t.customers.editCustomer}
         </Button>
       </div>
     </form>

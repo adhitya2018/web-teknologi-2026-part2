@@ -6,15 +6,17 @@ import {
   fetchProvinces,
 } from '@/app/lib/data';
 import { notFound } from 'next/navigation';
+import { getDictionary } from '@/app/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Page(props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
   const id = params.id;
-  const [customer, provinces] = await Promise.all([
+  const [customer, provinces, { t }] = await Promise.all([
     fetchCustomerById(id),
     fetchProvinces(),
+    getDictionary(),
   ]);
 
   if (!customer) {
@@ -29,9 +31,9 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
     <main>
       <Breadcrumbs
         breadcrumbs={[
-          { label: 'Customers', href: '/dashboard/customers' },
+          { label: t.customers.title, href: '/dashboard/customers' },
           {
-            label: 'Edit Customer',
+            label: t.customers.editCustomer,
             href: `/dashboard/customers/${id}/edit`,
             active: true,
           },

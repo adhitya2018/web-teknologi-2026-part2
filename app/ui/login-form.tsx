@@ -13,8 +13,10 @@ import { useActionState } from 'react';
 import { authenticate } from '@/app/lib/actions';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { useLanguage } from '@/app/ui/language-provider';
 
 export default function LoginForm() {
+  const { t } = useLanguage();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get('callbackUrl') || '/dashboard';
   const registered = searchParams.get('registered') === '1';
@@ -28,13 +30,13 @@ export default function LoginForm() {
     <form action={formAction} className="space-y-3">
       <div className="flex-1 rounded-lg bg-gray-50 px-6 pb-6 pt-8">
         <h1 className={`${lusitana.className} mb-3 text-2xl`}>
-          Silakan masuk dengan akun Anda
+          {t.login.title}
         </h1>
 
         {registered && !errorMessage && (
           <div className="mb-4 flex items-center gap-2 rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-700">
             <CheckCircleIcon className="h-5 w-5 shrink-0 text-green-600" />
-            <p>Registrasi berhasil! Silakan masuk dengan akun Anda.</p>
+            <p>{t.login.registeredSuccess}</p>
           </div>
         )}
 
@@ -44,7 +46,7 @@ export default function LoginForm() {
               className="mb-3 mt-5 block text-xs font-medium text-gray-900"
               htmlFor="email"
             >
-              Email
+              {t.login.email}
             </label>
             <div className="relative">
               <input
@@ -52,7 +54,7 @@ export default function LoginForm() {
                 id="email"
                 type="email"
                 name="email"
-                placeholder="Ketik email"
+                placeholder={t.login.emailPlaceholder}
                 required
               />
               <AtSymbolIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
@@ -63,7 +65,7 @@ export default function LoginForm() {
               className="mb-3 mt-5 block text-xs font-medium text-gray-900"
               htmlFor="password"
             >
-              Kata Sandi
+              {t.login.password}
             </label>
             <div className="relative">
               <input
@@ -71,7 +73,7 @@ export default function LoginForm() {
                 id="password"
                 type="password"
                 name="password"
-                placeholder="Ketik Kata Sandi"
+                placeholder={t.login.passwordPlaceholder}
                 required
                 minLength={6}
               />
@@ -87,7 +89,7 @@ export default function LoginForm() {
           aria-disabled={isPending}
           disabled={isPending}
         >
-          {isPending ? 'Memproses...' : 'Masuk'}{' '}
+          {isPending ? t.login.submitting : t.login.submit}{' '}
           <ArrowRightIcon className="ml-auto h-5 w-5 text-gray-50" />
         </Button>
 
@@ -105,12 +107,12 @@ export default function LoginForm() {
         </div>
 
         <p className="mt-4 text-center text-sm text-gray-600">
-          Belum punya akun?{' '}
+          {t.login.noAccount}{' '}
           <Link
             href="/register"
             className="font-medium text-blue-600 hover:underline"
           >
-            Daftar di sini
+            {t.login.registerHere}
           </Link>
         </p>
       </div>

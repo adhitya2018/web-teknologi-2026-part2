@@ -1,4 +1,5 @@
 import SideNav from '@/app/ui/dashboard/sidenav';
+import TopNav from '@/app/ui/dashboard/topnav';
 import { auth } from '@/auth';
 import { redirect } from 'next/navigation';
 
@@ -17,7 +18,10 @@ export default async function Layout({
       <div className="w-full flex-none md:w-64">
         <SideNav />
       </div>
-      <div className="flex-grow p-6 md:overflow-y-auto md:p-12">{children}</div>
+      <div className="flex flex-grow flex-col md:overflow-y-auto">
+        <TopNav user={session.user} />
+        <div className="flex-grow p-6 md:p-12">{children}</div>
+      </div>
     </div>
   );
 }

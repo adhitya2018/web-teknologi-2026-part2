@@ -7,6 +7,7 @@ import { lusitana } from '@/app/ui/fonts';
 import { InvoicesTableSkeleton } from '@/app/ui/skeletons';
 import { Suspense } from 'react';
 import { fetchInvoicesPages } from '@/app/lib/data';
+import { getDictionary } from '@/app/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,18 +20,21 @@ export default async function Page(props: {
   const searchParams = await props.searchParams;
   const query = searchParams?.query || '';
   const currentPage = Number(searchParams?.page) || 1;
-  const totalPages = await fetchInvoicesPages(query);
+  const [totalPages, { t }] = await Promise.all([
+    fetchInvoicesPages(query),
+    getDictionary(),
+  ]);
 
   return (
     <div className="w-full">
       <div className="flex w-full items-center justify-between">
-        <h1 className={`${lusitana.className} text-2xl`}>Invoices</h1>
+        <h1 className={`${lusitana.className} text-2xl`}>{t.invoices.title}</h1>
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 md:mt-8">
-        <Search placeholder="Search invoices..." />
+        <Search placeholder={t.invoices.searchPlaceholder} />
         <div className="flex items-center gap-2">
           <DataTransferToolbar entity="invoices" query={query} />
-          <CreateInvoice />
+          <CreateInvoice label={t.invoices.createInvoice} />
         </div>
       </div>
       <Suspense key={query + currentPage} fallback={<InvoicesTableSkeleton />}>

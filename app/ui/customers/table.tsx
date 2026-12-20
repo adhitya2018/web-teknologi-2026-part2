@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { fetchFilteredCustomers } from '@/app/lib/data';
 import { UpdateCustomer, DeleteCustomer } from '@/app/ui/customers/buttons';
+import { getDictionary } from '@/app/lib/i18n/server';
 
 export default async function CustomersTable({
   query,
@@ -9,7 +10,10 @@ export default async function CustomersTable({
   query: string;
   currentPage: number;
 }) {
-  const customers = await fetchFilteredCustomers(query, currentPage);
+  const [customers, { t }] = await Promise.all([
+    fetchFilteredCustomers(query, currentPage),
+    getDictionary(),
+  ]);
 
   return (
     <div className="mt-6 flow-root">
@@ -55,16 +59,18 @@ export default async function CustomersTable({
                   </div>
                   <div className="flex w-full items-center justify-between border-b py-5">
                     <div className="flex w-1/2 flex-col">
-                      <p className="text-xs">Pending</p>
+                      <p className="text-xs">{t.customers.pendingLabel}</p>
                       <p className="font-medium">{customer.total_pending}</p>
                     </div>
                     <div className="flex w-1/2 flex-col">
-                      <p className="text-xs">Paid</p>
+                      <p className="text-xs">{t.customers.paidLabel}</p>
                       <p className="font-medium">{customer.total_paid}</p>
                     </div>
                   </div>
                   <div className="flex items-center justify-between pt-4 text-sm">
-                    <p>{customer.total_invoices} invoices</p>
+                    <p>
+                      {customer.total_invoices} {t.customers.invoicesWord}
+                    </p>
                     <div className="flex justify-end gap-2">
                       <UpdateCustomer id={customer.id} />
                       <DeleteCustomer id={customer.id} />
@@ -77,31 +83,31 @@ export default async function CustomersTable({
               <thead className="rounded-md bg-gray-50 text-left text-sm font-normal">
                 <tr>
                   <th scope="col" className="px-4 py-5 font-medium sm:pl-6">
-                    Name
+                    {t.customers.nameCol}
                   </th>
                   <th scope="col" className="px-3 py-5 font-medium">
-                    Email
+                    {t.customers.emailCol}
                   </th>
                   <th scope="col" className="px-3 py-5 font-medium">
-                    Gender
+                    {t.customers.gender}
                   </th>
                   <th scope="col" className="px-3 py-5 font-medium">
-                    Phone
+                    {t.customers.phone}
                   </th>
                   <th scope="col" className="px-3 py-5 font-medium">
-                    Region
+                    {t.customers.region}
                   </th>
                   <th scope="col" className="px-3 py-5 font-medium">
-                    Total Invoices
+                    {t.customers.totalInvoices}
                   </th>
                   <th scope="col" className="px-3 py-5 font-medium">
-                    Total Pending
+                    {t.customers.totalPending}
                   </th>
                   <th scope="col" className="px-4 py-5 font-medium">
-                    Total Paid
+                    {t.customers.totalPaid}
                   </th>
                   <th scope="col" className="relative py-3 pl-6 pr-3">
-                    <span className="sr-only">Edit</span>
+                    <span className="sr-only">{t.common.edit}</span>
                   </th>
                 </tr>
               </thead>

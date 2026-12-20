@@ -7,30 +7,48 @@ import {
   fetchLatestInvoices,
   fetchCardData,
 } from '@/app/lib/data';
+import { getDictionary } from '@/app/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Page() {
-  const revenue = await fetchRevenue();
-  const latestInvoices = await fetchLatestInvoices();
+  const [revenue, latestInvoices, cardData, { t }] = await Promise.all([
+    fetchRevenue(),
+    fetchLatestInvoices(),
+    fetchCardData(),
+    getDictionary(),
+  ]);
+
   const {
     numberOfInvoices,
     numberOfCustomers,
     totalPaidInvoices,
     totalPendingInvoices,
-  } = await fetchCardData();
+  } = cardData;
 
   return (
     <main>
       <h1 className={`${lusitana.className} mb-4 text-xl md:text-2xl`}>
-        Dashboard
+        {t.dashboard.title}
       </h1>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <Card title="Collected" value={totalPaidInvoices} type="collected" />
-        <Card title="Pending" value={totalPendingInvoices} type="pending" />
-        <Card title="Total Invoices" value={numberOfInvoices} type="invoices" />
         <Card
-          title="Total Customers"
+          title={t.dashboard.collected}
+          value={totalPaidInvoices}
+          type="collected"
+        />
+        <Card
+          title={t.dashboard.pending}
+          value={totalPendingInvoices}
+          type="pending"
+        />
+        <Card
+          title={t.dashboard.totalInvoices}
+          value={numberOfInvoices}
+          type="invoices"
+        />
+        <Card
+          title={t.dashboard.totalCustomers}
           value={numberOfCustomers}
           type="customers"
         />

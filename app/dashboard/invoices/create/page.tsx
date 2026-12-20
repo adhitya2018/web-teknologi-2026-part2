@@ -1,19 +1,23 @@
 import Form from '@/app/ui/invoices/create-form';
 import Breadcrumbs from '@/app/ui/invoices/breadcrumbs';
 import { fetchCustomers } from '@/app/lib/data';
+import { getDictionary } from '@/app/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Page() {
-  const customers = await fetchCustomers();
+  const [customers, { t }] = await Promise.all([
+    fetchCustomers(),
+    getDictionary(),
+  ]);
 
   return (
     <main>
       <Breadcrumbs
         breadcrumbs={[
-          { label: 'Invoices', href: '/dashboard/invoices' },
+          { label: t.invoices.title, href: '/dashboard/invoices' },
           {
-            label: 'Create Invoice',
+            label: t.invoices.createInvoice,
             href: '/dashboard/invoices/create',
             active: true,
           },

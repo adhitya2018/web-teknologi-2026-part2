@@ -8,19 +8,21 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
-
-const links = [
-  { name: 'Home', href: '/dashboard', icon: HomeIcon },
-  {
-    name: 'Invoices',
-    href: '/dashboard/invoices',
-    icon: DocumentDuplicateIcon,
-  },
-  { name: 'Customers', href: '/dashboard/customers', icon: UserGroupIcon },
-];
+import { useLanguage } from '@/app/ui/language-provider';
 
 export default function NavLinks() {
   const pathname = usePathname();
+  const { t } = useLanguage();
+
+  const links = [
+    { name: t.nav.home, href: '/dashboard', icon: HomeIcon },
+    {
+      name: t.nav.invoices,
+      href: '/dashboard/invoices',
+      icon: DocumentDuplicateIcon,
+    },
+    { name: t.nav.customers, href: '/dashboard/customers', icon: UserGroupIcon },
+  ];
 
   return (
     <>
@@ -28,7 +30,7 @@ export default function NavLinks() {
         const LinkIcon = link.icon;
         return (
           <Link
-            key={link.name}
+            key={link.href}
             href={link.href}
             className={clsx(
               'flex h-[48px] grow items-center justify-center gap-2 rounded-md bg-gray-50 p-3 text-sm font-medium hover:bg-sky-100 hover:text-blue-600 md:flex-none md:justify-start md:p-2 md:px-3',
