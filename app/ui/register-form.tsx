@@ -191,7 +191,8 @@ export default function RegisterForm() {
               Photo Profile
             </label>
             <div className="flex items-center gap-3 rounded-md border border-gray-200 bg-white p-3">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gray-200 bg-gray-100">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full 
+              border border-gray-200 bg-gray-100">
                 {photoPreview ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -210,7 +211,8 @@ export default function RegisterForm() {
                   type="file"
                   accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
                   onChange={handlePhotoChange}
-                  className="block w-full text-xs text-gray-700 file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-blue-700 hover:file:bg-blue-100"
+                  className="block w-full text-xs text-gray-700 file:mr-3 file:cursor-pointer file:rounded-md file:border-0 
+                      file:bg-blue-50 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-blue-700 hover:file:bg-blue-100"
                   aria-describedby="photo-error"
                 />
                 <p className="mt-1 text-[11px] text-gray-500">

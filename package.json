@@ -4,7 +4,8 @@
     "build": "next build",
     "dev": "next dev --turbopack",
     "start": "next start",
-    "seed:region": "node --env-file=.env scripts/seed-region.mjs"
+    "seed:region": "node --env-file=.env scripts/seed-region.mjs",
+    "generate:templates": "node scripts/generate-templates.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -22,6 +23,7 @@
     "tailwindcss": "3.4.17",
     "typescript": "5.7.3",
     "use-debounce": "^10.0.4",
+    "xlsx": "^0.18.5",
     "zod": "^3.25.17"
   },
   "devDependencies": {

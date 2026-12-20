@@ -1,0 +1,3 @@
+﻿name,email,gender,birthdate,phone_number,address,province,city,image_url
+Ahmad Fauzi,ahmad.fauzi@example.com,M,1997-08-17,081234567890,"Jl. Raya Jatiwaringin No. 12, Pondok Gede",32,32.75,/customers/amy-burns.png
+Siti Rahmawati,siti.rahmawati@example.com,F,1999-03-22,085612345678,"Jl. MH Thamrin No. 45, Menteng",31,31.71,/customers/delba-de-oliveira.png

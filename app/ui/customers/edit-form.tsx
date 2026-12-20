@@ -222,11 +222,13 @@ export default function EditCustomerForm({
                 name="birthdate"
                 type="date"
                 defaultValue={customer.birthdate ?? ''}
-                className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 placeholder:text-gray-500"
+                className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 
+                  placeholder:text-gray-500"
                 aria-describedby="birthdate-error"
                 required
               />
-              <CalendarIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
+              <CalendarIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 
+                  text-gray-500 peer-focus:text-gray-900" />
             </div>
             <div id="birthdate-error" aria-live="polite" aria-atomic="true">
               {state.errors?.birthdate?.map((error) => (
@@ -252,11 +254,13 @@ export default function EditCustomerForm({
                 type="tel"
                 defaultValue={customer.phone_number ?? ''}
                 placeholder="e.g. 081234567890"
-                className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 placeholder:text-gray-500"
+                className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 
+                  placeholder:text-gray-500"
                 aria-describedby="phone-error"
                 required
               />
-              <PhoneIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
+              <PhoneIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 
+                  text-gray-500 peer-focus:text-gray-900" />
             </div>
             <div id="phone-error" aria-live="polite" aria-atomic="true">
               {state.errors?.phone_number?.map((error) => (
@@ -315,7 +319,8 @@ export default function EditCustomerForm({
                 value={selectedCity}
                 onChange={(e) => setSelectedCity(e.target.value)}
                 disabled={!selectedProvince || loadingCities}
-                className="peer block w-full cursor-pointer rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 disabled:cursor-not-allowed disabled:bg-gray-100"
+                className="peer block w-full cursor-pointer rounded-md border border-gray-200 py-2 pl-10 
+                    text-sm outline-2 disabled:cursor-not-allowed disabled:bg-gray-100"
                 aria-describedby="city-error"
                 required
               >
@@ -332,7 +337,8 @@ export default function EditCustomerForm({
                   </option>
                 ))}
               </select>
-              <MapPinIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500" />
+              <MapPinIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] 
+              -translate-y-1/2 text-gray-500" />
             </div>
             <div id="city-error" aria-live="polite" aria-atomic="true">
               {state.errors?.city?.map((error) => (
@@ -355,11 +361,13 @@ export default function EditCustomerForm({
                 rows={3}
                 defaultValue={customer.address ?? ''}
                 placeholder="Enter full street address"
-                className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 pr-3 text-sm outline-2 placeholder:text-gray-500"
+                className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 pr-3 text-sm 
+                  outline-2 placeholder:text-gray-500"
                 aria-describedby="address-error"
                 required
               />
-              <HomeIcon className="pointer-events-none absolute left-3 top-3 h-[18px] w-[18px] text-gray-500 peer-focus:text-gray-900" />
+              <HomeIcon className="pointer-events-none absolute left-3 top-3 h-[18px] w-[18px] 
+                  text-gray-500 peer-focus:text-gray-900" />
             </div>
             <div id="address-error" aria-live="polite" aria-atomic="true">
               {state.errors?.address?.map((error) => (
@@ -375,8 +383,10 @@ export default function EditCustomerForm({
             <label htmlFor="photo" className="mb-2 block text-sm font-medium">
               Photo Profile (Biarkan kosong jika tidak ingin mengganti)
             </label>
-            <div className="flex flex-col gap-4 rounded-md border border-gray-200 bg-white p-4 sm:flex-row sm:items-center">
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gray-200 bg-gray-100">
+            <div className="flex flex-col gap-4 rounded-md border border-gray-200 bg-white p-4 
+                sm:flex-row sm:items-center">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden 
+                rounded-full border border-gray-200 bg-gray-100">
                 {photoPreview ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -395,7 +405,8 @@ export default function EditCustomerForm({
                   type="file"
                   accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
                   onChange={handlePhotoChange}
-                  className="block w-full text-sm text-gray-700 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-blue-700 hover:file:bg-blue-100"
+                  className="block w-full text-sm text-gray-700 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-blue-50 
+                    file:px-4 file:py-2 file:text-sm file:font-medium file:text-blue-700 hover:file:bg-blue-100"
                   aria-describedby="photo-error"
                 />
                 <p className="mt-1.5 text-xs text-gray-500">
